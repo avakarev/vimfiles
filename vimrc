@@ -304,18 +304,11 @@ let use_xhtml           = 1
 let html_ignore_folding = 1
 let html_number_lines   = 0
 
-" Formatoptions are in the order presented in fo-table
-set formatoptions+=t " Auto-wrap using textwidth (not comments)
-set formatoptions+=c " Auto-wrap comments too
+" Formatoptions on top of the default 'tcq', in the order presented in fo-table
 set formatoptions+=r " Continue the comment header automatically on <CR>
 set formatoptions-=o " Don't insert comment leader with 'o' or 'O'
-set formatoptions+=q " Allow formatting of comments with gq
-set formatoptions-=w " Double-carriage-return indicates paragraph
-set formatoptions-=a " Don't reformat automatically
 set formatoptions+=n " Recognize numbered lists when autoindenting
 set formatoptions+=2 " Use second line of paragraph when autoindenting
-set formatoptions-=v " Don't worry about vi compatiblity
-set formatoptions-=b " Don't worry about vi compatiblity
 set formatoptions+=l " Don't break long lines in insert mode
 set formatoptions+=1 " Don't break lines after one-letter words, if possible
 
