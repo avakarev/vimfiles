@@ -568,23 +568,29 @@ endfunction
 " Set up custom filetype settings
 augroup CustomFiletypes
     autocmd!
-    autocmd BufNewFile,BufRead *vimpagerrc* setlocal filetype=vim
+    " Detection for files Vim doesn't recognize. setfiletype only applies when
+    " no filetype was detected, so e.g. bash/README.md stays markdown
+    autocmd BufNewFile,BufRead *vimpagerrc* setfiletype vim
+    autocmd BufNewFile,BufRead *bash_profile* setfiletype sh
+    autocmd BufNewFile,BufRead *bash/* setfiletype sh
+    autocmd BufNewFile,BufRead .env.{local,development,test,example} setfiletype sh
+    autocmd BufNewFile,BufRead *zsh/* setfiletype zsh
+    autocmd BufNewFile,BufRead *.tt2 setfiletype tt2
+    autocmd BufNewFile,BufRead */nginx/* setfiletype nginx
+    autocmd BufNewFile,BufRead .taskrc setfiletype conf
+    autocmd BufNewFile,BufRead *.plist setfiletype xml
+    autocmd BufNewFile,BufRead {Capfile,Kirkfile,Thorfile,*.god,*.cap,*.eye} setfiletype ruby
+    autocmd BufNewFile,BufRead *.todo setfiletype text
+    autocmd BufNewFile,BufRead .dotfilesrc setfiletype json
+    autocmd BufNewFile,BufRead *.txt.gotmpl setfiletype text
+    autocmd BufNewFile,BufRead *.yaml.gotmpl setfiletype yaml
+    autocmd BufNewFile,BufRead *.html.gotmpl setfiletype gohtmltmpl
+
+    " Override: Vim detects these as json, which flags their comments as errors
     autocmd BufNewFile,BufRead *.sublime-settings setlocal filetype=javascript
-    autocmd BufNewFile,BufRead *bash_profile* setlocal filetype=sh
-    autocmd BufNewFile,BufRead *bash/* setlocal filetype=sh
-    autocmd BufNewFile,BufRead .env.{local,development,test,example} setlocal filetype=sh
-    autocmd BufNewFile,BufRead *zsh/* setlocal filetype=zsh
-    autocmd BufNewFile,BufRead *.tt2 setlocal filetype=tt2
-    autocmd BufNewFile,BufRead */nginx/* setlocal filetype=nginx
-    autocmd BufNewFile,BufRead *tmux.conf* setlocal filetype=tmux
-    autocmd BufNewFile,BufRead .taskrc setlocal filetype=conf
-    autocmd BufNewFile,BufRead *.plist setlocal filetype=xml
-    autocmd BufNewFile,BufRead {Capfile,Kirkfile,Thorfile,*.god,*.cap,*.eye} setlocal filetype=ruby
-    autocmd BufNewFile,BufRead *.{txt,todo} setlocal spell foldcolumn=0 tabstop=2 softtabstop=2 shiftwidth=2
-    autocmd BufNewFile,BufRead {.dotfilesrc} setlocal filetype=json
-    autocmd BufNewFile,BufRead *.txt.gotmpl  set filetype=text
-    autocmd BufNewFile,BufRead *.yaml.gotmpl setlocal filetype=yaml
-    autocmd BufNewFile,BufRead *.html.gotmpl set filetype=gohtmltmpl
+
+    " By filetype, not *.txt, so help files, CMakeLists.txt etc. keep their settings
+    autocmd FileType text setlocal spell foldcolumn=0 tabstop=2 softtabstop=2 shiftwidth=2
     autocmd FileType markdown setlocal spell foldcolumn=0
     autocmd FileType scss,css,jade,html,html.handlebars,javascript,json,typescript,vue setlocal tabstop=2 softtabstop=2 shiftwidth=2
     autocmd FileType ruby,eruby,yaml,smarty,sshconfig setlocal tabstop=2 softtabstop=2 shiftwidth=2
