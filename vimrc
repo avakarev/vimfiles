@@ -145,8 +145,6 @@ set nomodeline  " Disable setting vim mode from documents
 
 set encoding=utf-8 nobomb " BOM often causes trouble
 set fileencodings=utf-8,cp1251,koi8-r,cp866
-set fileformat=unix       " This affects the <EOL> of the current buffer
-set fileformats=unix,dos  " <EOL> formats that will be tried when edition starts
 
 if has("unix")
     " Try to use english locale on every system. silent! avoids E197 on
@@ -158,10 +156,6 @@ endif
 set autoread " Re-read file if it was changed outside of Vim. Use :e to reload current file.
 
 set confirm " Y-N-C prompt if closing with unsaved changes.
-
-" Do not write contents of the file automatically
-set noautowrite
-set noautowriteall
 
 " Don't jump to the start of line when moving around (scrolling)
 set nostartofline " Affects: CTRL-D, CTRL-U, CTRL-B, CTRL-F, G, H, M, L, gg
@@ -301,7 +295,6 @@ endfunction
 set clipboard=unnamed,unnamedplus
 
 set history=1000    " Remember more commands and search history
-set undolevels=1000 " Set huge undo steps
 
 set nobackup nowritebackup noswapfile " Disable backups and swapfile
 
@@ -351,7 +344,6 @@ set belloff=all " Silence all bell events
 set lazyredraw " Screen will not be redrawn while executing macros
 
 set winminheight=0 " Minimal height of a window, when it's not the current window
-set cmdheight=1    " Number of screen lines to use for the command-line
 set report=0       " Show a report when something was changed. 0 means 'all'
 
 set foldmethod=syntax " The kind of folding used for the current window
@@ -406,7 +398,6 @@ highlight NonText ctermfg=77 guifg=#5fdf5f
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 set laststatus=2 " Always show status line
-set showmode     " Show the active mode in status line
 set showcmd      " Show key commands in status line
 set ruler        " Show current position of cursor in status line
 
@@ -431,9 +422,7 @@ set hlsearch   " Highlight search matches
 set incsearch  " Highlight search matches as you type them
 set ignorecase " Case-insensitive searching
 set smartcase  " If the search pattern contains upper case chars, override 'ignorecase' option
-set wrapscan   " Set the search scan to wrap around the file
 set gdefault   " By default add 'g' flag to search/replace. Add 'g' to toggle
-set magic      " Set magic on, for regular expressions
 
 " Don't move on *
 nnoremap * *<C-o>
@@ -455,12 +444,6 @@ nnoremap <Space> :nohlsearch<Bar>:echo<CR><Space>
 set completeopt-=preview " annoying window on the top
 set completeopt+=longest " do not select the first variant by default
 set completeopt+=menuone " always show the completion menu
-
-" Word completion dictionary
-set complete+=. " current buffer
-set complete+=k " dictionary
-set complete+=b " other bufs
-set complete+=t " tags
 
 set pumheight=8 " Keep a small completion window
 
