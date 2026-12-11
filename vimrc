@@ -655,9 +655,10 @@ nnoremap <leader>ev :tabedit $MYVIMRC<CR>
 " nnoremap <leader>ev <C-w><C-v><C-l>:edit $MYVIMRC<CR>
 nnoremap <leader>sv :source $MYVIMRC<CR>
 
-" Set working directory to that of the current file
-cmap cwd lcd %:p:h
-cmap cd. lcd %:p:h
+" Set working directory to that of the current file (:cwd or :cd.)
+" Only expands when typed as the whole ':' command, not inside searches
+cnoreabbrev <expr> cwd (getcmdtype() ==# ':' && getcmdline() ==# 'cwd') ? 'lcd %:p:h' : 'cwd'
+cnoreabbrev <expr> cd. (getcmdtype() ==# ':' && getcmdline() ==# 'cd.') ? 'lcd %:p:h' : 'cd.'
 
 " Pull word under cursor into the replace formula
 nnoremap <leader>rr :%s/<C-r>=expand("<cword>")<CR>/?/c
