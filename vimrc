@@ -649,8 +649,8 @@ amenu FormatText.json :%!python3 -m json.tool<CR>
 "                         Utils                            "
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-" Allows use sudo command if file requires it and was open without it
-cmap w!! w !sudo tee % >/dev/null
+" Write file with sudo when opened without it
+command! W execute 'write !sudo tee ' . shellescape(expand('%'), 1) . ' >/dev/null' | if !v:shell_error | edit! | endif
 
 " Quickly edit/reload the vimrc file
 nnoremap <leader>ev :tabedit $MYVIMRC<CR>
