@@ -435,7 +435,8 @@ set wrapscan   " Set the search scan to wrap around the file
 set gdefault   " By default add 'g' flag to search/replace. Add 'g' to toggle
 set magic      " Set magic on, for regular expressions
 
-nnoremap * *<C-o> " Don't move on *
+" Don't move on *
+nnoremap * *<C-o>
 
 " Keep search matches in the middle of the window.
 nnoremap n nzzzv
@@ -496,9 +497,12 @@ set copyindent " Copy the previous indentation on autoindenting
 
 set showtabline=1 " Show tab bar only if there are more than 1 tab
 
-map  <C-l> :tabnext<CR>     " Ctrl+l moves to the next tab
-map  <C-h> :tabprevious<CR> " Ctrl+h moves to the previous tab
-map  <C-n> :tabnew<CR>      " Ctrl+n creates a new tab
+" Ctrl+l moves to the next tab
+map  <C-l> :tabnext<CR>
+" Ctrl+h moves to the previous tab
+map  <C-h> :tabprevious<CR>
+" Ctrl+n creates a new tab
+map  <C-n> :tabnew<CR>
 
 if has('windows')
 
@@ -735,8 +739,10 @@ let NERDTreeChDirMode  = 1  " Change vim's current working directory
 let NERDTreeMouseMode  = 2  " Single click will open directory nodes, and double click will - file nodes
 let NERDTreeBookmarksFile = $HOME . '/.vim/local/NERDTreeBookmarks' " This is where bookmarks are saved
 
-map <C-e> :NERDTreeToggle<CR> " Toggle NERDTree side pane
-map <C-x> :NERDTreeFind<CR>   " Find current file in NERDTree
+" Toggle NERDTree side pane
+map <C-e> :NERDTreeToggle<CR>
+" Find current file in NERDTree
+map <C-x> :NERDTreeFind<CR>
 
 " autocmd VimEnter * NERDTree            " Start NERDTree and leave the cursor in it.
 " autocmd VimEnter * NERDTree | wincmd p " Start NERDTree and put the cursor back in the other window.
