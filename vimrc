@@ -20,8 +20,6 @@ function! PackInit() abort
     call minpac#add('ervandew/supertab')
     " call minpac#add('github/copilot.vim')
     call minpac#add('jlanzarotta/bufexplorer')
-    " call minpac#add('kien/ctrlp.vim')
-    " call minpac#add('mileszs/ack.vim')
     call minpac#add('scrooloose/nerdtree')
     call minpac#add('tpope/vim-commentary')
     call minpac#add('tpope/vim-fugitive')
@@ -179,10 +177,14 @@ nnoremap gf <C-W>gf
 
 set whichwrap+=h,l  " Make possible navigate between line in cursor on first/last position
 set backspace=indent,eol,start " Allow backspacing over everything in insert mode
+set nrformats-=octal " Prevent <C-a>/<C-x> from treating 0-prefixed numbers as octal
 
+" :grep pattern populates the quickfix list
+set grepprg=rg\ --vimgrep\ --smart-case
+set grepformat=%f:%l:%c:%m
 
 " Find word under cursor recursively in current directory
-map <leader>ff :execute "vimgrep /" . expand("<cword>") . "/j **" <Bar> cw<CR>
+nnoremap <silent> <leader>ff :silent grep! -w -F -- <C-r>=shellescape(expand('<cword>'), 1)<CR><CR>:cwindow<CR>:redraw!<CR>
 
 " Indent/unindent lines
 nnoremap <silent> > >>
@@ -775,25 +777,6 @@ let g:yankring_window_use_separate = 1
 let g:yankring_window_height = 13
 let g:yankring_replace_n_pkey = ''
 let g:yankring_replace_n_nkey = ''
-
-
-"                     [ CtrlP ]
-
-let g:ctrlp_working_path_mode = 'a'
-let g:ctrlp_max_height = 20
-let g:ctrlp_custom_ignore = {
-    \'dir': '\v[\/]\.(git|hg|svn|bzr)$|node_modules|bin|doc|tmp|deps|_build',
-    \'file': '\v\~$|\.(o|swp|pyc|wav|mp3|ogg|blend)$'
-    \}
-
-
-"                     [ Ack ]
-
-if executable('ag')
-  let g:ackprg = 'ag --vimgrep'
-endif
-
-cnoreabbrev Ack Ack!
 
 
 "                     [ ALE ]
