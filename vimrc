@@ -257,27 +257,18 @@ endfunction
 "  end-of-line @ end-of-file
 nnoremap <leader>tb :call ToggleEOLatEOF()<CR>
 function! ToggleEOLatEOF()
-    " Disable/Enable EOL at EOF
+    " Toggle writing <EOL> after the last line, for all buffers. ON is Vim's
+    " default; OFF writes files without a trailing newline.
+    let g:eol_at_eof_enabled = !get(g:, 'eol_at_eof_enabled', 1)
     augroup EOLatEOF
         autocmd!
+        if g:eol_at_eof_enabled
+            autocmd BufWritePre * setlocal fixendofline
+        else
+            autocmd BufWritePre * setlocal nofixendofline noendofline
+        endif
     augroup END
-    if exists('g:eol_at_eof_enabled') && g:eol_at_eof_enabled
-        let g:eol_at_eof_enabled = 0
-        augroup EOLatEOF
-            autocmd!
-            autocmd BufWritePre * setlocal nobinary eol
-            autocmd BufWritePost * setlocal nobinary eol
-        augroup END
-        echo "EOL at EOF turned OFF"
-    else
-        let g:eol_at_eof_enabled = 1
-        augroup EOLatEOF
-            autocmd!
-            autocmd BufWritePre * setlocal binary noeol
-            autocmd BufWritePost * setlocal nobinary eol
-        augroup END
-        echo "EOL at EOF turned ON"
-    endif
+    echo "EOL at EOF turned " . (g:eol_at_eof_enabled ? "ON" : "OFF")
 endfunction
 "  spell
 nnoremap <leader>ts :set spell! <Bar> set spell?<CR>
