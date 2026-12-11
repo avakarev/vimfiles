@@ -569,25 +569,23 @@ endfunction
 augroup CustomFiletypes
     autocmd!
     autocmd BufNewFile,BufRead *vimpagerrc* setlocal filetype=vim
-    autocmd BufNewFile,BufRead *.{sublime-settings},*.jsm setlocal filetype=javascript
+    autocmd BufNewFile,BufRead *.sublime-settings setlocal filetype=javascript
     autocmd BufNewFile,BufRead *bash_profile* setlocal filetype=sh
     autocmd BufNewFile,BufRead *bash/* setlocal filetype=sh
     autocmd BufNewFile,BufRead .env.{local,development,test,example} setlocal filetype=sh
     autocmd BufNewFile,BufRead *zsh/* setlocal filetype=zsh
     autocmd BufNewFile,BufRead *.tt2 setlocal filetype=tt2
-    autocmd BufNewFile,BufRead *.scss setlocal filetype=scss
     autocmd BufNewFile,BufRead */nginx/* setlocal filetype=nginx
     autocmd BufNewFile,BufRead *tmux.conf* setlocal filetype=tmux
     autocmd BufNewFile,BufRead .taskrc setlocal filetype=conf
     autocmd BufNewFile,BufRead *.plist setlocal filetype=xml
-    autocmd BufNewFile,BufRead {Gemfile,Capfile,Kirkfile,Rakefile,Thorfile,Vagrantfile,config.ru,*.god,*.cap,*.eye} setlocal filetype=ruby
+    autocmd BufNewFile,BufRead {Capfile,Kirkfile,Thorfile,*.god,*.cap,*.eye} setlocal filetype=ruby
     autocmd BufNewFile,BufRead *.{txt,todo} setlocal spell foldcolumn=0 tabstop=2 softtabstop=2 shiftwidth=2
     autocmd BufNewFile,BufRead {.dotfilesrc} setlocal filetype=json
     autocmd BufNewFile,BufRead *.txt.gotmpl  set filetype=text
     autocmd BufNewFile,BufRead *.yaml.gotmpl setlocal filetype=yaml
     autocmd BufNewFile,BufRead *.html.gotmpl set filetype=gohtmltmpl
     autocmd FileType markdown setlocal spell foldcolumn=0
-    autocmd FileType make,automake setlocal noexpandtab softtabstop=0
     autocmd FileType scss,css,jade,html,html.handlebars,javascript,json,typescript,vue setlocal tabstop=2 softtabstop=2 shiftwidth=2
     autocmd FileType ruby,eruby,yaml,smarty,sshconfig setlocal tabstop=2 softtabstop=2 shiftwidth=2
     autocmd FileType sh,conf call DetectLangByShebang()
