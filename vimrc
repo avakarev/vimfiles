@@ -792,8 +792,6 @@ let g:ale_fixers = {
     \'python': ['autopep8'],
     \}
 
-let g:ale_set_quickfix = 1
-
 
 "                     [ vim-go ]
 let g:go_template_autocreate = 0
