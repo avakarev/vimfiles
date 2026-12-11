@@ -710,7 +710,6 @@ set diffopt+=vertical
 "                       [ MRU ]
 
 nnoremap <leader>m :MRU<CR>
-inoremap <leader>m <ESC>:MRU<CR>
 let MRU_File = $HOME.'/.vim/local/mru_recent_files'
 let MRU_Max_Entries = 20
 
