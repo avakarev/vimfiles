@@ -1,6 +1,12 @@
 set nocompatible     " Make Vim behave in a more useful way
 scriptencoding utf-8 " Specify the character encoding used in the script
 
+" Group for this file's autocommands. Cleared here so re-sourcing the vimrc
+" doesn't add duplicates; use 'autocmd vimrc ...' below.
+augroup vimrc
+    autocmd!
+augroup END
+
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "                       minpac                             "
@@ -109,8 +115,8 @@ xnoremap <expr> k v:count ? 'k' : 'gk'
 " Highlight current line
 if (&t_Co >= 256) || has("gui_running") || ($TERM_PROGRAM == "iTerm.app") || ($COLORTERM == "gnome-terminal")
     set cursorline
-    autocmd WinLeave * set nocursorline
-    autocmd WinEnter * set cursorline
+    autocmd vimrc WinLeave * set nocursorline
+    autocmd vimrc WinEnter * set cursorline
 endif
 
 " Make cursor shape as line in insert mode and as block in other cases
@@ -127,7 +133,7 @@ function! RestoreCurPrevPos()
 endfunction
 
 " When editing a file, always jump to the last known cursor position.
-autocmd BufReadPost * call RestoreCurPrevPos()
+autocmd vimrc BufReadPost * call RestoreCurPrevPos()
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -376,7 +382,7 @@ nnoremap <Tab> <C-W>w
 vnoremap <Tab> <C-W>w
 
 " Resize splits when the window is resized
-autocmd VimResized * execute "normal! \<c-w>="
+autocmd vimrc VimResized * execute "normal! \<c-w>="
 
 " Resize windows
 noremap <C-Left> <C-W><<C-W><
@@ -742,10 +748,10 @@ map <C-x> :NERDTreeFind<CR>
 " autocmd VimEnter * NERDTree | wincmd p " Start NERDTree and put the cursor back in the other window.
 
 " Exit Vim if NERDTree is the only window remaining in the only tab.
-autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+autocmd vimrc BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
 
 " Close the tab if NERDTree is the only window remaining in it.
-autocmd BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+autocmd vimrc BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
 
 
 "                     [ Supertab ]
