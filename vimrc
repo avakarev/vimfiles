@@ -606,6 +606,7 @@ augroup CustomFiletypes
     autocmd BufNewFile,BufRead {Gemfile,Capfile,Kirkfile,Rakefile,Thorfile,Vagrantfile,config.ru,*.god,*.cap,*.eye} setlocal filetype=ruby
     autocmd BufNewFile,BufRead *.{txt,todo} setlocal spell foldcolumn=0 tabstop=2 softtabstop=2 shiftwidth=2
     autocmd BufNewFile,BufRead {.dotfilesrc} setlocal filetype=json
+    autocmd BufNewFile,BufRead *.txt.gotmpl  set filetype=text
     autocmd BufNewFile,BufRead *.yaml.gotmpl setlocal filetype=yaml
     autocmd BufNewFile,BufRead *.html.gotmpl set filetype=gohtmltmpl
     autocmd FileType markdown setlocal spell foldcolumn=0
