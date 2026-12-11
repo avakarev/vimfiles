@@ -140,7 +140,6 @@ autocmd vimrc BufReadPost * call RestoreCurPrevPos()
 "                    Editor behaviour                      "
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-set secure      " Disable shell scripts in ./.vimrc
 set nomodeline  " Disable setting vim mode from documents
 
 set encoding=utf-8 nobomb " BOM often causes trouble
@@ -165,7 +164,6 @@ set ttimeoutlen=50 " The time in ms that is waited for a key code to complete
 set timeoutlen=600 " The time in ms to wait after typing the leader key
 
 let mapleader = "," " Change the mapleader from \ to ,
-let g:mapleader = ","
 
 " Map ,, to PageDown key and ,. to PageUp
 noremap <leader>, <PageDown>
