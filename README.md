@@ -7,6 +7,11 @@ then runs `:PackUpdate` and quits Vim when it's done:
 
     make init
 
+Install new plugins and update existing ones (minpac included), keeping
+`./vim/pack` in place:
+
+    make update
+
 Make symlinks to home directory:
 
     make link
