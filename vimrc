@@ -15,7 +15,8 @@ augroup END
 function! PackInit() abort
     packadd minpac
 
-    call minpac#init()
+    " verbose 3 lists every plugin in the progress window, even when up to date
+    call minpac#init({'verbose': 3})
 
     " minpac must have {'type': 'opt'} so that it can be loaded with `packadd`
     call minpac#add('k-takata/minpac', {'type': 'opt'})

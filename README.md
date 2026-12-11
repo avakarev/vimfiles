@@ -3,7 +3,8 @@
 ## Installation
 
 Install minpac and all plugins from scratch. This wipes `./vim/pack` first,
-then runs `:PackUpdate` and quits Vim when it's done:
+then runs `:PackUpdate`. When it's done, review the log and press `q` to quit
+Vim:
 
     make init
 
