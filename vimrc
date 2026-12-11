@@ -22,8 +22,8 @@ function! PackInit() abort
     call minpac#add('jlanzarotta/bufexplorer')
     " call minpac#add('kien/ctrlp.vim')
     " call minpac#add('mileszs/ack.vim')
-    call minpac#add('scrooloose/nerdcommenter')
     call minpac#add('scrooloose/nerdtree')
+    call minpac#add('tpope/vim-commentary')
     call minpac#add('tpope/vim-fugitive')
     call minpac#add('tpope/vim-surround')
     call minpac#add('vim-scripts/TaskList.vim')
@@ -723,11 +723,10 @@ let MRU_File = $HOME.'/.vim/local/mru_recent_files'
 let MRU_Max_Entries = 20
 
 
-"                   [ NERDCommenter ]
+"                   [ vim-commentary ]
 
-let NERDSpaceDelims = 1 " Use a space after comment chars
-nmap gcc <plug>NERDCommenterToggle
-vmap gc <plug>NERDCommenterToggle
+" gcc to toggle comment on a line, gc in visual mode or with motion
+" No additional configuration needed — works out of the box
 
 
 "                      [ NERDTree ]
