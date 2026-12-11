@@ -226,10 +226,8 @@ cnoremap <C-f> <S-right>
 cnoremap <C-k> <C-\>estrpart(getcmdline(), 0, getcmdpos()-1)<CR>
 cnoremap jj <C-c>
 
-" Yanking/deleting till end of the line
+" Yanking till end of the line (default Y is yy, D and C are already correct)
 nnoremap Y y$
-nnoremap D d$
-nnoremap C c$
 
 " Toggle variable and report the change:
 "  paste
