@@ -518,14 +518,18 @@ noremap <leader>9 9gt
 "                       Filetypes                          "
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-" Try to detect filetype by interpreter directive
+" Try to detect filetype by interpreter directive. Only a real shebang
+" counts, so a comment like '# python settings' on line 1 is ignored
 function! DetectLangByShebang()
-    let interpreter_directive = getline(1)
-    if interpreter_directive =~ 'ruby\|rake'
+    let shebang = getline(1)
+    if shebang !~# '^#!'
+        return
+    endif
+    if shebang =~# '\<\(ruby\|rake\)\>'
         setlocal filetype=ruby
-    elseif interpreter_directive =~ 'node'
+    elseif shebang =~# '\<node\(js\)\=\>'
         setlocal filetype=javascript
-    elseif interpreter_directive =~ 'python'
+    elseif shebang =~# '\<python[0-9.]*\>'
         setlocal filetype=python
     endif
 endfunction
