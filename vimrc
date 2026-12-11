@@ -705,7 +705,6 @@ let MRU_Max_Entries = 20
 let NERDTreeQuitOnOpen = 1  " Closes the tree window after opening a file
 let NERDTreeWinSize    = 45 " Sets the window size when the NERDTree is opened
 let NERDTreeMinimalUI  = 1  " Disables the 'Bookmarks' label and 'Press ? for help' text
-let NERDTreeDirArrows  = 1  " Use arrows instead of + ~ chars when displaying directories
 let NERDTreeIgnore     = ['\.hg','\.svn','\.DS_Store','\.pyc','\.class']
 let NERDTreeShowHidden = 1  " Show hidden files in NERDTree by default
 let NERDTreeChDirMode  = 1  " Change vim's current working directory
@@ -720,10 +719,8 @@ map <C-x> :NERDTreeFind<CR>
 " autocmd VimEnter * NERDTree            " Start NERDTree and leave the cursor in it.
 " autocmd VimEnter * NERDTree | wincmd p " Start NERDTree and put the cursor back in the other window.
 
-" Exit Vim if NERDTree is the only window remaining in the only tab.
-autocmd vimrc BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
-
 " Close the tab if NERDTree is the only window remaining in it.
+" In the last tab this also exits Vim.
 autocmd vimrc BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
 
 
