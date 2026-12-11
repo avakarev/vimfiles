@@ -99,9 +99,12 @@ noremap <C-j> 5j
 " Ctrl+k moves cursor 5 lines up
 noremap <C-k> 5k
 
-" Differs from 'j' and 'k' when lines wrap, because it's not linewise
-noremap j gj
-noremap k gk
+" Move by screen line when lines wrap. Use real j/k with a count (5j) and in
+" operator-pending mode, so dj/yj/cj stay linewise
+nnoremap <expr> j v:count ? 'j' : 'gj'
+nnoremap <expr> k v:count ? 'k' : 'gk'
+xnoremap <expr> j v:count ? 'j' : 'gj'
+xnoremap <expr> k v:count ? 'k' : 'gk'
 
 " Highlight current line
 if (&t_Co >= 256) || has("gui_running") || ($TERM_PROGRAM == "iTerm.app") || ($COLORTERM == "gnome-terminal")
