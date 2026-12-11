@@ -82,7 +82,7 @@ Every plugin must run on the baseline. Current plugins and their own minimum:
 | ervandew/supertab | Vim 9.0 | yes |
 | github/copilot.vim (disabled) | Vim 9.0.0185 + Node.js | yes |
 | fatih/vim-go | Vim 8.2.5072 | yes |
-| w0rp/ale | Vim 8.0 + `+timers +job +channel` | yes |
+| dense-analysis/ale | Vim 8.0 + `+timers +job +channel` | yes |
 | k-takata/minpac | Vim 8.0.0050 + `+job +channel +lambda` | yes |
 | tpope/vim-fugitive, bufexplorer, vim-matchup | Vim 7.4 | yes |
 | Other plugins | Vim 7.0–7.3 | yes |

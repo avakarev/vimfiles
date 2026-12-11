@@ -26,13 +26,13 @@ function! PackInit() abort
     call minpac#add('ervandew/supertab')
     " call minpac#add('github/copilot.vim')
     call minpac#add('jlanzarotta/bufexplorer')
-    call minpac#add('scrooloose/nerdtree')
+    call minpac#add('preservim/nerdtree')
     call minpac#add('tpope/vim-commentary')
     call minpac#add('tpope/vim-fugitive')
     call minpac#add('tpope/vim-surround')
     call minpac#add('vim-scripts/TaskList.vim')
     call minpac#add('vim-scripts/YankRing.vim')
-    call minpac#add('w0rp/ale')
+    call minpac#add('dense-analysis/ale')
     call minpac#add('yegappan/mru')
 
     " Define syntax plugins
