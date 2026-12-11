@@ -191,18 +191,6 @@ nnoremap <silent> > >>
 nnoremap <silent> < <<
 vnoremap > >gv
 vnoremap < <gv
-" nmap <silent> <Left> <
-" nmap <silent> <Right> >
-" vmap <silent> <Left> <
-" vmap <silent> <Right> >
-" imap <silent> <Left> <C-D>
-" imap <silent> <Right> <C-T>
-
-" Move strings among other ones
-" nnoremap <Up> ddkP
-" nnoremap <Down> ddp
-" vnoremap <Up> xkP'[V']
-" vnoremap <Down> xp'[V']
 
 " Go to beginning/end of the line
 nnoremap <leader>h ^
@@ -596,11 +584,6 @@ augroup CustomFiletypes
 
 augroup END
 
-" Try to speed up ruby.vim when it has trouble finding the right ruby
-if 'ruby' == &filetype && !empty($MY_RUBY_HOME)
-    let g:ruby_path = join(split(glob($MY_RUBY_HOME.'/lib/ruby/*.*')."\n".glob($MY_RUBY_HOME.'/lib/ruby/site_ruby/*'),"\n"),',')
-endif
-
 " Easy filetype switching
 amenu SetSyntax.markdown :setlocal filetype=markdown<CR>
 amenu SetSyntax.lua :setlocal filetype=lua<CR>
@@ -714,9 +697,6 @@ map <C-e> :NERDTreeToggle<CR>
 " Find current file in NERDTree
 map <C-x> :NERDTreeFind<CR>
 
-" autocmd VimEnter * NERDTree            " Start NERDTree and leave the cursor in it.
-" autocmd VimEnter * NERDTree | wincmd p " Start NERDTree and put the cursor back in the other window.
-
 " Close the tab if NERDTree is the only window remaining in it.
 " In the last tab this also exits Vim.
 autocmd vimrc BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
@@ -776,12 +756,3 @@ let g:alloy_fmt_on_save = 0
 "                     [ copilot ]
 let g:copilot_enabled = 0 " Disable by default for any files
 nnoremap <leader>tc :let g:copilot_enabled = !g:copilot_enabled<CR>:echo "Copilot: " . (g:copilot_enabled ? "ON" : "OFF")<CR>
-
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                   Local vim config                       "
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-" Include user's local vim config
-" if filereadable(expand("~/.vimrc.local"))
-    " source ~/.vimrc.local
-" endif
