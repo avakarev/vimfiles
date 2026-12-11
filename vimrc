@@ -341,6 +341,7 @@ set matchtime=3 " Duration to show matching brace (1/10 sec)
 
 set nowrap      " Do not wrap lines
 set linebreak   " Do not break words
+set display+=lastline " Show as much of a long line as possible instead of @@@
 if has("linebreak")
     " String to put at the beginning of lines that have been wrapped: ↪
     let &showbreak = nr2char(8618).' '
