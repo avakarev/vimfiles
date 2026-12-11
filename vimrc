@@ -530,21 +530,36 @@ endfunction
 
 " Prefill new file with template, depends on filetype
 function! LoadTemplate()
+    let dir  = $HOME . '/.vim/tmpl/'
+    let name = expand('%:t') " file name only, so paths like src/app.rb still match
+    let ext  = expand('%:e')
+    let tmpl = ''
 
-    let fileByName = $HOME.'/.vim/tmpl/'.expand("%")
-    let fileByMask = $HOME.'/.vim/tmpl/'.expand("%")[-7:]
-    let fileByExt  = $HOME.'/.vim/tmpl/'.expand("%:e")
-
-    " Try first load file by {name.ext} - controller.rb
-    if filereadable(fileByName)
-        silent! execute ':0read '.fileByName
-    " Then try by mask - {part.ext} - test.go
-    elseif filereadable(fileByMask)
-        silent! execute ':0read '.fileByMask
-    " And then just by {ext} - rb
-    elseif filereadable(fileByExt)
-        silent! execute ':0read '.fileByExt
+    " Try first by exact file name - app.rb, Dockerfile
+    if filereadable(dir . name)
+        let tmpl = dir . name
+    else
+        " Then by mask: a dotted template that ends the name after a
+        " separator - foo_test.go uses test.go. The longest mask wins.
+        for path in glob(dir . '*.*', 0, 1)
+            let mask = fnamemodify(path, ':t')
+            if len(mask) > len(fnamemodify(tmpl, ':t'))
+                        \ && name =~# '[._-]\V' . escape(mask, '\') . '\$'
+                let tmpl = path
+            endif
+        endfor
     endif
+
+    " And then just by extension - rb
+    if empty(tmpl) && !empty(ext) && filereadable(dir . ext)
+        let tmpl = dir . ext
+    endif
+
+    if empty(tmpl)
+        return
+    endif
+
+    silent! execute '0read ' . fnameescape(tmpl)
 
     " Remove all empty lines at the end of file and set cursor to the first line
     silent! %s#\($\n\s*\)\+\%$## | execute ':1'
