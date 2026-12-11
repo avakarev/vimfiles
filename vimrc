@@ -7,6 +7,15 @@ augroup vimrc
     autocmd!
 augroup END
 
+" English messages and menus. Must come before 'filetype' and 'syntax on',
+" which load the menus; 'langmenu' has no effect after that
+if has("unix")
+    " Try to use english locale on every system. silent! avoids E197 on
+    " machines where en_US.UTF-8 isn't generated (common on Debian/Ubuntu)
+    silent! language en_US.UTF-8
+    set langmenu=none " Use the untranslated (English) menus
+endif
+
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "                       minpac                             "
@@ -141,13 +150,6 @@ set nomodeline  " Disable setting vim mode from documents
 
 set encoding=utf-8 nobomb " BOM often causes trouble
 set fileencodings=utf-8,cp1251,koi8-r,cp866
-
-if has("unix")
-    " Try to use english locale on every system. silent! avoids E197 on
-    " machines where en_US.UTF-8 isn't generated (common on Debian/Ubuntu)
-    silent! language en_US.UTF-8
-    set langmenu=en_US.UTF-8
-endif
 
 set autoread " Re-read file if it was changed outside of Vim. Use :e to reload current file.
 
