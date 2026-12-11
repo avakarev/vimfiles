@@ -143,9 +143,9 @@ set fileformat=unix       " This affects the <EOL> of the current buffer
 set fileformats=unix,dos  " <EOL> formats that will be tried when edition starts
 
 if has("unix")
-    " Try to use english locale on every system
-    language en_US.UTF-8
-    language message en_US.UTF-8
+    " Try to use english locale on every system. silent! avoids E197 on
+    " machines where en_US.UTF-8 isn't generated (common on Debian/Ubuntu)
+    silent! language en_US.UTF-8
     set langmenu=en_US.UTF-8
 endif
 
