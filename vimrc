@@ -751,10 +751,8 @@ let g:yankring_replace_n_nkey = ''
 
 
 "                     [ ALE ]
-let g:ale_lint_on_text_changed = 'never'    " Don't run linter when I modify a buffer
-let g:ale_lint_on_enter = 1                 " Run linter when I open a new or modified buffer
-let g:ale_lint_on_save = 1                  " Run linter when I save a buffer
-let g:ale_lint_on_filetype_changed = 1      " Run linter when the filetype changes for a buffer
+" Lint on enter, save and filetype change (ALE defaults), but not while typing
+let g:ale_lint_on_text_changed = 'never'
 
 nnoremap <leader>ta :ALEToggle<CR>
 
