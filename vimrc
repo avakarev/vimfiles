@@ -37,17 +37,13 @@ function! PackInit() abort
 
     " Define syntax plugins
     call minpac#add('Glench/Vim-Jinja2-Syntax')
-    call minpac#add('cakebaker/scss-syntax.vim')
-    call minpac#add('chr4/nginx.vim')
     call minpac#add('fatih/vim-go')
     call minpac#add('grafana/vim-alloy')
     call minpac#add('hashivim/vim-terraform')
     call minpac#add('leafOfTree/vim-vue-plugin')
-    call minpac#add('leafgarland/typescript-vim')
     call minpac#add('mustache/vim-mustache-handlebars')
     call minpac#add('othree/html5.vim')
     call minpac#add('rust-lang/rust.vim')
-    call minpac#add('tpope/vim-git')
 
     " Define colorschemes
     call minpac#add('https://codeberg.org/lifepillar/vim-solarized8.git', {'type': 'opt', 'name': 'solarized8'})
