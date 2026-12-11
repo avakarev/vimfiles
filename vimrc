@@ -296,9 +296,8 @@ set history=1000    " Remember more commands and search history
 
 set nobackup nowritebackup noswapfile " Disable backups and swapfile
 
-" For modern standards in :TOhtml output
-let html_use_css        = 1
-let use_xhtml           = 1
+" For modern standards in :TOhtml output (CSS is already the default)
+let html_use_xhtml      = 1
 let html_ignore_folding = 1
 let html_number_lines   = 0
 
