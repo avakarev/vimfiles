@@ -1,0 +1,60 @@
+VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Oct 13 2026 12:47:02)
+Included patches: 1-948, 950-2141
+Modified by team+vim@tracker.debian.org
+Compiled by team+vim@tracker.debian.org
+Huge version without GUI.  Features included (+) or not (-):
++acl                 +jumplist            +sodium
++arabic              +keymap              -sound
++autocmd             +lambda              +spell
++autochdir           +langmap             +startuptime
+-autoservername      +libcall             +statusline
+-balloon_eval        +linebreak           -sun_workshop
++balloon_eval_term   +lispindent          +syntax
+-browse              +listcmds            +tabpanel
+++builtin_terms      +localmap            +tag_binary
++byte_offset         -lua                 -tag_old_static
++channel             +menu                -tag_any_white
++cindent             +mksession           -tcl
++clientserver        +modify_fname        +termguicolors
+-clipboard           +mouse               +terminal
++clipboard_provider  -mouseshape          +terminfo
++cmdline_compl       +mouse_dec           +termresponse
++cmdline_hist        +mouse_gpm           +textobjects
++cmdline_info        -mouse_jsbterm       +textprop
++comments            +mouse_netterm       +timers
++conceal             +mouse_sgr           +title
++cryptv              -mouse_sysmouse      -toolbar
++cscope              +mouse_urxvt         +user_commands
++cursorbind          +mouse_xterm         +vartabs
++cursorshape         +multi_byte          +vertsplit
++dialog_con          +multi_lang          +vim9script
++diff                -mzscheme            +viminfo
++digraphs            +netbeans_intg       +virtualedit
+-dnd                 +num64               +visual
+-ebcdic              +packages            +visualextra
++emacs_tags          +path_extra          +vreplace
++eval                -perl                -wayland
++ex_extra            +persistent_undo     -wayland_clipboard
++extra_search        +popupwin            -wayland_focus_steal
+-farsi               +postscript          +wildignore
++file_in_path        +printer             +wildmenu
++find_in_path        +profile             +windows
++float               -python              +writebackup
++folding             +python3             -X11
+-footer              +quickfix            +xattr
++fork()              +reltime             -xfontset
++gettext             +rightleft           -xim
+-hangul_input        -ruby                -xpm
++iconv               +scrollbind          -xsmp
++insert_expand       +signs               -xterm_clipboard
++ipv6                +smartindent         -xterm_save
++job                 +socketserver        
+   system vimrc file: "/etc/vim/vimrc"
+     user vimrc file: "$HOME/.vimrc"
+ 2nd user vimrc file: "~/.vim/vimrc"
+ 3rd user vimrc file: "~/.config/vim/vimrc"
+      user exrc file: "$HOME/.exrc"
+       defaults file: "$VIMRUNTIME/defaults.vim"
+  fall-back for $VIM: "/usr/share/vim"
+Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H -Wdate-time -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/vim-aU6mN3/vim-9.1.2141=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/vim-aU6mN3/vim-9.1.2141=/usr/src/vim-2:9.1.2141-1ubuntu4.10 -DSYS_VIMRC_FILE=\"/etc/vim/vimrc\" -DSYS_GVIMRC_FILE=\"/etc/vim/gvimrc\" -D_REENTRANT -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 
+Linking: gcc -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22vim%22%2C%22version%22:%222:9.1.2141-1ubuntu4.10%22%2C%22architecture%22:%22amd64%22%7D -flto=auto -ffat-lto-objects -Wl,-z,relro -Wl,-z,now -Wl,--as-needed -o vim -lm -ltinfo -lselinux -lsodium -lacl -lattr -lgpm -L/usr/lib/python3.14/config-3.14-x86_64-linux-gnu -lpython3.14 -ldl -lm

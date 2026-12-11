@@ -1,0 +1,55 @@
+VIM - Vi IMproved 9.2 (2026 Feb 14, compiled Aug 19 2026 16:13:45)
+Included patches: 1-858
+Modified by team+vim@tracker.debian.org
+Compiled by team+vim@tracker.debian.org
+Huge version with GTK3 GUI.  Features included (+) or not (-):
++acl                +float              +mouse_urxvt        -tag_old_static
++arabic             +folding            +mouse_xterm        +tcl
++autochdir          -footer             +mouseshape         +termguicolors
++autocmd            +fork()             +multi_byte         +terminal
+-autoservername     +gettext            +multi_lang         +terminfo
++balloon_eval       -hangul_input       -mzscheme           +termresponse
++balloon_eval_term  +iconv              +netbeans_intg      +textobjects
++browse             +image              +num64              +textprop
+++builtin_terms     +image_cairo        +packages           +timers
++byte_offset        -image_gdi          +path_extra         +title
++channel            -image_gdk          +perl               +toolbar
++cindent            +image_kitty        +persistent_undo    +user_commands
++clientserver       +image_sixel        +popupwin           +vartabs
++clipboard          +insert_expand      +postscript         +vertsplit
++clipboard_provider +ipv6               +printer            +vim9script
++cmdline_compl      +job                +profile            +viminfo
++cmdline_hist       +jumplist           -python             +virtualedit
++cmdline_info       +keymap             +python3            +visual
++comments           +lambda             +quickfix           +visualextra
++conceal            +langmap            +reltime            +vreplace
++cryptv             +libcall            +rightleft          +wayland
++cscope             +linebreak          +ruby               +wayland_clipboard
++cursorbind         +lispindent         +scrollbind         +wildignore
++cursorshape        +listcmds           +signs              +wildmenu
++dialog_con_gui     +localmap           +smartindent        +windows
++diff               +lua                +socketserver       +writebackup
++digraphs           +menu               +sodium             +X11
++dnd                +mksession          +sound              +xattr
+-ebcdic             +modify_fname       +spell              -xfontset
++emacs_tags         +mouse              +startuptime        +xim
++eval               +mouse_dec          +statusline         -xpm
++ex_extra           +mouse_gpm          -sun_workshop       +xsmp_interact
++extra_search       -mouse_jsbterm      +syntax             +xterm_clipboard
+-farsi              +mouse_netterm      +tabpanel           -xterm_save
++file_in_path       +mouse_sgr          -tag_any_white      
++find_in_path       -mouse_sysmouse     +tag_binary         
+   system vimrc file: "/etc/vim/vimrc"
+     user vimrc file: "$HOME/.vimrc"
+ 2nd user vimrc file: "~/.vim/vimrc"
+ 3rd user vimrc file: "~/.config/vim/vimrc"
+      user exrc file: "$HOME/.exrc"
+  system gvimrc file: "/etc/vim/gvimrc"
+    user gvimrc file: "$HOME/.gvimrc"
+2nd user gvimrc file: "~/.vim/gvimrc"
+3rd user gvimrc file: "~/.config/vim/gvimrc"
+       defaults file: "$VIMRUNTIME/defaults.vim"
+    system menu file: "$VIMRUNTIME/menu.vim"
+  fall-back for $VIM: "/usr/share/vim"
+Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H -DFEAT_GUI_GTK -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -Wdate-time -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/vim-SEWcjR/vim-9.2.0858=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/vim-SEWcjR/vim-9.2.0858=/usr/src/vim-2:9.2.0858-1ubuntu2 -DSYS_VIMRC_FILE=\"/etc/vim/vimrc\" -DSYS_GVIMRC_FILE=\"/etc/vim/gvimrc\" -D_REENTRANT -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 
+Linking: gcc -Wl,-E -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22vim%22%2C%22version%22:%222:9.2.0858-1ubuntu2%22%2C%22architecture%22:%22amd64%22%7D -flto=auto -ffat-lto-objects -Wl,-z,relro -Wl,-z,now -Wl,--as-needed -o vim -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lcairo-gobject -lgdk_pixbuf-2.0 -latk-1.0 -lpango-1.0 -lcairo -lharfbuzz -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lSM -lICE -lXt -lX11 -lwayland-client -lm -lXdmcp -lSM -lICE -lm -ltinfo -lselinux -lcanberra -lsodium -lacl -lattr -lgpm -L/usr/lib -llua5.1 -Wl,-E -fstack-protector-strong -L/usr/local/lib -L/usr/lib/x86_64-linux-gnu/perl/5.42/CORE -lperl -ldl -lm -lpthread -lcrypt -L/usr/lib/python3.14/config-3.14-x86_64-linux-gnu -lpython3.14 -ldl -lm -L/usr/lib/x86_64-linux-gnu -ltcl8.6 -ldl -lz -lpthread -lm -lruby-3.3 -lm -lpthread -L/usr/lib

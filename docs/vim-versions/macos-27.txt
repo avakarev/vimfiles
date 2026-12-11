@@ -1,0 +1,48 @@
+VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Oct  3 2026 17:07:02)
+macOS version - arm64
+Included patches: 1-1752
+Compiled by root@apple.com
+Normal version without GUI.  Features included (+) or not (-):
++acl               +find_in_path      +multi_byte        -tcl
+-arabic            +float             +multi_lang        +termguicolors
++autocmd           +folding           -mzscheme          +terminal
++autochdir         -footer            +netbeans_intg     +terminfo
+-autoservername    +fork()            +num64             +termresponse
+-balloon_eval      -gettext           +packages          +textobjects
+-balloon_eval_term -hangul_input      +path_extra        +textprop
+-browse            +iconv             -perl              +timers
+++builtin_terms    +insert_expand     +persistent_undo   +title
++byte_offset       +ipv6              +popupwin          -toolbar
++channel           +job               +postscript        +user_commands
++cindent           +jumplist          +printer           -vartabs
+-clientserver      -keymap            -profile           +vertsplit
++clipboard         +lambda            -python            +vim9script
++cmdline_compl     -langmap           -python3           +viminfo
++cmdline_hist      +libcall           +quickfix          +virtualedit
++cmdline_info      +linebreak         +reltime           +visual
++comments          +lispindent        -rightleft         +visualextra
++conceal           +listcmds          -ruby              +vreplace
++cryptv            +localmap          +scrollbind        -wayland
++cscope            -lua               +signs             -wayland_clipboard
++cursorbind        +menu              +smartindent       +wildignore
++cursorshape       +mksession         -socketserver      +wildmenu
++dialog_con        +modify_fname      -sodium            +windows
++diff              +mouse             -sound             +writebackup
++digraphs          -mouseshape        +spell             -X11
+-dnd               +mouse_dec         +startuptime       -xattr
+-ebcdic            -mouse_gpm         +statusline        -xfontset
+-emacs_tags        -mouse_jsbterm     -sun_workshop      -xim
++eval              +mouse_netterm     +syntax            -xpm
++ex_extra          +mouse_sgr         -tabpanel          -xsmp
++extra_search      -mouse_sysmouse    +tag_binary        -xterm_clipboard
+-farsi             +mouse_urxvt       -tag_old_static    -xterm_save
++file_in_path      +mouse_xterm       -tag_any_white     
+   system vimrc file: "$VIM/vimrc"
+     user vimrc file: "$HOME/.vimrc"
+ 2nd user vimrc file: "~/.vim/vimrc"
+ 3rd user vimrc file: "~/.config/vim/vimrc"
+      user exrc file: "$HOME/.exrc"
+       defaults file: "$VIMRUNTIME/defaults.vim"
+  fall-back for $VIM: "/usr/share/vim"
+Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H   -DMACOS_X_UNIX  -g -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1      
+Linking: gcc   -L/usr/local/lib -o vim        -lm -lncurses  -liconv -framework Cocoa           
