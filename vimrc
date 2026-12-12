@@ -720,8 +720,10 @@ map <C-e> :NERDTreeToggle<CR>
 map <C-x> :NERDTreeFind<CR>
 
 " Close the tab if NERDTree is the only window remaining in it.
-" In the last tab this also exits Vim.
-autocmd vimrc BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+" In the last tab this also exits Vim. Vim 9 doesn't allow :quit inside
+" BufEnter (E1312), so feed it as keys to run after the autocmd; ':<BS>'
+" clears the command line afterwards
+autocmd vimrc BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | call feedkeys(":quit\<CR>:\<BS>") | endif
 
 
 "                     [ Supertab ]
