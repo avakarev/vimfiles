@@ -162,7 +162,12 @@ set nomodeline  " Disable setting vim mode from documents
 " as an 8-bit encoding it never fails, so it must be the last entry
 set fileencodings=ucs-bom,utf-8,cp1251
 
-set autoread " Re-read file if it was changed outside of Vim. Use :e to reload current file.
+" Re-read a file changed outside of Vim if it has no unsaved changes. Vim
+" checks on regaining focus (GUI, and terminals with focus reporting; tmux
+" needs 'focus-events on') and after :! commands, so no FocusGained checktime
+" autocmd is needed. Changes made while Vim keeps focus are only picked up on
+" the next check; use :checktime or :e to reload sooner
+set autoread
 
 set confirm " Y-N-C prompt if closing with unsaved changes.
 
