@@ -220,7 +220,6 @@ cnoremap <C-f> <S-right>
 
 " Make Ctrl+k delete to end of line, like in Bash
 cnoremap <C-k> <C-\>estrpart(getcmdline(), 0, getcmdpos()-1)<CR>
-cnoremap jj <C-c>
 
 " Yanking till end of the line (default Y is yy, D and C are already correct)
 nnoremap Y y$
