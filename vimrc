@@ -695,6 +695,7 @@ set diffopt+=vertical
 nnoremap <leader>m :MRU<CR>
 let MRU_File = $HOME.'/.vim/local/mru_recent_files'
 let MRU_Max_Entries = 20
+let MRU_Add_Menu = 0 " No File > Recent Files menu, use :MRU instead
 
 
 "                      [ NERDTree ]
