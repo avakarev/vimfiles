@@ -52,9 +52,10 @@ highlight ColorColumn guibg=#262626
 set mousefocus " Focus follows mouse: the window under the pointer becomes current
 
 if has('gui_macvim')
-    nmap <D-CR> :set fullscreen!<Bar> set fullscreen?<CR>
-    vmap <D-CR> <ESC>:set fullscreen!<Bar> set fullscreen?<CR>
-    imap <D-CR> <ESC>:set fullscreen!<Bar> set fullscreen?<CR>
+    " Cmd+Enter toggles fullscreen. In Insert mode <C-o> keeps you there
+    nnoremap <D-CR> :set fullscreen!<Bar> set fullscreen?<CR>
+    xnoremap <D-CR> <Esc>:set fullscreen!<Bar> set fullscreen?<CR>
+    inoremap <D-CR> <C-o>:set fullscreen!<Bar> set fullscreen?<CR>
 endif
 
 " GUI tab labels, same as the terminal tabline. MyTabLabel() is in vimrc;
