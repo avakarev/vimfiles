@@ -1,10 +1,15 @@
 # Vim compatibility
 
-These configs target the Vim builds that ship with the distributions below.
-The baseline is whatever all of them have in common, not what plugins happen
-to require. Plugins and settings must fit the baseline, not the other way round.
+These configs target the Vim builds that ship with the distributions below,
+plus MacVim as the GUI on macOS. The baseline is whatever all of them have in
+common, not what plugins happen to require. Plugins and settings must fit the
+baseline, not the other way round.
 
 ## Target distributions
+
+### Terminal
+
+`vimrc` runs on all of these.
 
 | Distribution | Vim | Included patches | Build | `vim --version` |
 |---|---|---|---|---|
@@ -14,7 +19,44 @@ to require. Plugins and settings must fit the baseline, not the other way round.
 | Debian 13+ | 9.1 | 1-948, 950-1230, 1242, 1244 | Debian, Huge, no GUI (`vim`) | [debian-13.txt](vim-versions/debian-13.txt) |
 
 Later releases ship newer Vim, so the oldest entry in this table sets the
-baseline.
+[baseline](#baseline).
+
+### GUI
+
+`gvimrc` runs on these, after `vimrc`.
+
+| Target | Vim | Included patches | Build | `vim --version` |
+|---|---|---|---|---|
+| MacVim r184+ on macOS 27+ (Homebrew cask `macvim-app`) | 9.2 | 1-1252 | MacVim, Huge, MacVim GUI | [macvim-r184.txt](vim-versions/macvim-r184.txt) |
+| Ubuntu 26.10+ gvim (`vim-gtk3`) | 9.2 | 1-858 | Debian, Huge, GTK3 GUI | [ubuntu-26.10.txt](vim-versions/ubuntu-26.10.txt) |
+
+- On Ubuntu 26.10, `vim` and `gvim` are the same `vim-gtk3` binary, and
+  `gvim --version` prints exactly what `vim --version` does. That's why
+  `ubuntu-26.10.txt` appears in both tables.
+- MacVim doesn't ship with macOS. r184 is the oldest release supported;
+  Homebrew and MacVim's own updater only move it forward.
+
+The oldest entry in this table sets the [GUI baseline](#gui-baseline).
+
+### MacVim and the terminal `vim` on macOS
+
+The macOS terminal target is Apple's `/usr/bin/vim`. The `macvim-app` cask
+also links `vi`, `view`, `vim`, `vimdiff` and `vimex` into
+`/opt/homebrew/bin` (along with `mvim`, `gvim` and friends). Since
+`/opt/homebrew/bin` comes before `/usr/bin` in `PATH`, plain `vim` then runs
+MacVim 9.2 instead of Apple's 9.1. Remove those five links and keep the GUI
+ones:
+
+```sh
+for f in vi view vim vimdiff vimex; do
+  l=/opt/homebrew/bin/$f
+  [ "$(readlink "$l")" = /Applications/MacVim.app/Contents/bin/mvim ] && rm "$l"
+done
+hash -r; command -v vim   # should print /usr/bin/vim
+```
+
+Homebrew re-creates the links whenever it installs the cask again (for
+example `brew reinstall --cask macvim-app`), so run this again after that.
 
 The full `vim --version` output for each target lives in
 [`vim-versions/`](vim-versions/), one file per distribution, named
@@ -53,10 +95,31 @@ endif
 handles Debian's gaps correctly. Never compare `v:version` alone for
 patch-level features.
 
+### GUI baseline
+
+**Vim 9.2.0858.**
+
+- Applies to `gvimrc` and to code in `vimrc` inside `if has('gui_running')`.
+  Everything else in `vimrc` also runs in the terminal and stays on the
+  [baseline](#baseline) above.
+- The Debian rule about 9.1.0949 holds here too, since Ubuntu 26.10 gvim is a
+  Debian build.
+- Guard anything newer with its patch, as above:
+
+  ```vim
+  if has('patch-9.2.1000')
+    " only on MacVim r184+
+  endif
+  ```
+
+- Guard platform-specific GUI code with the GUI feature, not the OS:
+  `has('gui_macvim')` for MacVim-only options such as `fullscreen`,
+  `has('gui_gtk3')` for GTK. Font names differ between the two as well.
+
 ## Required build features
 
 All targets must provide these. The config depends on them without guards.
-All four target builds in `vim-versions/` include every one of them.
+Every build in `vim-versions/`, terminal and GUI, includes all of them.
 
 - `+eval`, `+autocmd`, `+packages`
 - `+job`, `+channel`, `+timers`, `+lambda` (minpac, ALE, vim-go)
@@ -72,6 +135,21 @@ Optional. The config works without these but loses the related behavior:
   system clipboard.
 - `+termguicolors`, `+title`, `+linebreak`: guarded in `vimrc`.
 - `+textprop`, `+popupwin`: ALE virtual text.
+
+### GUI targets
+
+Both GUI builds have everything above plus these, so `gvimrc` may use them
+without guards:
+
+- `+clipboard` (the system clipboard always works in the GUI)
+- `+menu`, `+mouse`, `+mouseshape`, `+toolbar`, `+browse`, `+dialog_con_gui`,
+  `+balloon_eval`
+
+Only on one of them, so guard by GUI (see [GUI baseline](#gui-baseline)):
+
+- MacVim: `+fullscreen`, `+transparency`, `+odbeditor`
+- Ubuntu 26.10 gvim: `+X11`, `+wayland`, `+wayland_clipboard`,
+  `+xterm_clipboard`
 
 ## Plugins
 
@@ -95,7 +173,9 @@ These may work but are not guaranteed:
 
 - Neovim. It currently loads this config through `~/.config/nvim/init.vim`,
   which is not in this repo.
-- GUI Vim: MacVim and Linux gvim. `gvimrc` is kept but not tested.
+- GUI builds other than the [GUI targets](#gui): gvim on Ubuntu 26.04 or
+  Debian 13, MacVim older than r184, and Neovim GUIs such as VimR (they don't
+  read `gvimrc`).
 - Windows.
 - Vim builds older than the baseline, and `vim-tiny` or other small builds.
 
@@ -128,46 +208,75 @@ vim -N -u ~/.vimrc -i NONE -n -es \
 cat /tmp/vim-startup.txt
 ```
 
+On macOS, check first that `command -v vim` prints `/usr/bin/vim` (see
+[MacVim and the terminal `vim`](#macvim-and-the-terminal-vim-on-macos)),
+otherwise this tests MacVim instead of Apple's build.
+
+On a GUI target, smoke-test the GUI too. It opens a window for a moment:
+
+```sh
+gvim -f -N -u ~/.vimrc -U ~/.gvimrc -i NONE -n \
+  -c 'redir! > /tmp/gvim-startup.txt | silent messages | redir END | qa!'
+cat /tmp/gvim-startup.txt
+```
+
 ## Adding or refreshing a target
 
 Every file in `vim-versions/` must come from this script. Don't write or
 rename these files by hand. The script picks the file name, so names stay
 consistent across targets.
 
-1. On the target machine, install the Vim package you intend to support
-   (`vim` or `vim-gtk3` on Debian/Ubuntu, nothing on macOS).
+1. On the target machine, install the Vim package you intend to support:
+   `vim` or `vim-gtk3` on Debian/Ubuntu. On macOS, nothing for the terminal
+   target, plus the `macvim-app` cask for the GUI target.
 2. From your home directory, run:
 
    ```sh
    (
      if [ "$(uname)" = Darwin ]; then
        f="macos-$(sw_vers -productVersion | cut -d. -f1)"
+       vim=/usr/bin/vim # Apple's build, even if MacVim's vim is first on PATH
      else
        . /etc/os-release && f="${ID}-${VERSION_ID:-$VERSION_CODENAME}"
+       vim=vim
      fi
-     vim --version > "$f.txt" &&
+     "$vim" --version > "$f.txt" &&
      echo "wrote $PWD/$f.txt" &&
      { grep -qE '^(Huge|Normal) version' "$f.txt" ||
        echo "warning: not a huge/normal build (vim-tiny?)"; }
+     app=/Applications/MacVim.app
+     if [ -d "$app" ]; then
+       f="macvim-r$(defaults read "$app/Contents/Info.plist" CFBundleVersion)"
+       "$app/Contents/bin/vim" --version > "$f.txt" &&
+       echo "wrote $PWD/$f.txt"
+     fi
    )
    ```
 
    It writes `~/<distro>-<release>.txt`, e.g. `macos-27.txt`,
    `ubuntu-26.04.txt` or `debian-13.txt`. If it prints the warning, `vim` is
    a tiny or small build. Install a full package and run it again.
-3. Copy the file into `docs/vim-versions/` in this repo, replacing the old one
-   if you're refreshing a target.
-4. Check that it has every feature in
-   [Required build features](#required-build-features).
-5. Update the [Target distributions](#target-distributions) table. If the new
+
+   On macOS with MacVim installed, it also writes `~/macvim-r<release>.txt`,
+   e.g. `macvim-r184.txt`. With `vim-gtk3` on Linux there's no second file:
+   `gvim --version` matches `vim --version`.
+3. Copy the files into `docs/vim-versions/` in this repo, replacing the old
+   ones if you're refreshing a target. When MacVim moves to a new minimum
+   release, delete the old `macvim-r*.txt`.
+4. Check that they have every feature in
+   [Required build features](#required-build-features), including the
+   [GUI targets](#gui-targets) list for GUI builds.
+5. Update the [Target distributions](#target-distributions) tables. If the new
    target has an older Vim or is missing patches, recompute the
-   [Baseline](#baseline).
-6. Run the startup smoke test from [Verifying](#verifying) on the target.
+   [Baseline](#baseline) or [GUI baseline](#gui-baseline).
+6. Run the startup smoke tests from [Verifying](#verifying) on the target, the
+   GUI one too for GUI targets.
 
 ## Rules for changes
 
 - Any setting, mapping or function that needs something newer than the
   baseline must be guarded with `has('patch-X.Y.Z')` or `exists('+option')`.
+  In `gvimrc`, the same applies against the [GUI baseline](#gui-baseline).
 - Before adding or updating a plugin, check its minimum Vim version. Reject it,
   or keep it disabled, if it needs more than the baseline.
 - When a target is added, dropped or upgraded, follow

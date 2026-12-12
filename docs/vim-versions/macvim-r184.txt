@@ -1,0 +1,55 @@
+VIM - Vi IMproved 9.2 (2026 Feb 14, compiled Nov  1 2026 09:51:50)
+macOS version - arm64
+Included patches: 1-1252
+Compiled by GitHub Actions
+Huge version with MacVim GUI.  Features included (+) or not (-):
++acl                +float              +multi_byte         -tcl
++arabic             +folding            +multi_lang         +termguicolors
++autochdir          -footer             -mzscheme           +terminal
++autocmd            +fork()             +netbeans_intg      +terminfo
+-autoservername     +fullscreen         +num64              +termresponse
++balloon_eval       +gettext            +odbeditor          +textobjects
++balloon_eval_term  -hangul_input       +packages           +textprop
++browse             +iconv              -pango              +timers
+++builtin_terms     +image              +path_extra         +title
++byte_offset        +image_popup        +perl/dyn           +toolbar
++channel            +insert_expand      +persistent_undo    +transparency
++cindent            +ipv6               +popupwin           +user_commands
++clientserver       +job                +postscript         +vartabs
++clipboard          +jumplist           +printer            +vertsplit
++clipboard_provider +keymap             +profile            +vim9script
++cmdline_compl      +lambda             +python/dyn         +viminfo
++cmdline_hist       +langmap            +python3/dyn-stable +virtualedit
++cmdline_info       +libcall            +quickfix           +visual
++comments           +linebreak          +reltime            +visualextra
++conceal            +lispindent         +rightleft          +vreplace
++cryptv             +listcmds           +ruby/dyn           -wayland
++cscope             +localmap           +scrollbind         -wayland_clipboard
++cursorbind         +lua/dyn            +signs              +wildignore
++cursorshape        +menu               +smartindent        +wildmenu
++dialog_con_gui     +mksession          -socketserver       +windows
++diff               +modify_fname       +sodium             +writebackup
++digraphs           +mouse              +sound              -X11
++dnd                +mouse_dec          +spell              -xattr
+-ebcdic             -mouse_gpm          +startuptime        -xfontset
++emacs_tags         -mouse_jsbterm      +statusline         +xim
++eval               +mouse_netterm      -sun_workshop       -xpm
++ex_extra           +mouse_sgr          +syntax             -xsmp
++extra_search       -mouse_sysmouse     +tabpanel           -xterm_clipboard
+-farsi              +mouse_urxvt        -tag_any_white      -xterm_save
++file_in_path       +mouse_xterm        +tag_binary         
++find_in_path       +mouseshape         -tag_old_static     
+   system vimrc file: "$VIM/vimrc"
+     user vimrc file: "$HOME/.vimrc"
+ 2nd user vimrc file: "~/.vim/vimrc"
+ 3rd user vimrc file: "~/.config/vim/vimrc"
+      user exrc file: "$HOME/.exrc"
+  system gvimrc file: "$VIM/gvimrc"
+    user gvimrc file: "$HOME/.gvimrc"
+2nd user gvimrc file: "~/.vim/gvimrc"
+3rd user gvimrc file: "~/.config/vim/gvimrc"
+       defaults file: "$VIMRUNTIME/defaults.vim"
+    system menu file: "$VIMRUNTIME/menu.vim"
+  fall-back for $VIM: "/Applications/MacVim.app/Contents/Resources/vim"
+Compilation: clang -c -I. -Iproto -DHAVE_CONFIG_H -DFEAT_GUI_MACVIM -Wall -Wno-unknown-pragmas -pipe -DMACOS_X -DMACOS_X_DARWIN -I/opt/homebrew/include -I/opt/homebrew/Cellar/libsodium/1.0.22/include -g -O3 -flto -arch x86_64 -arch arm64 -D_REENTRANT -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wall -Wextra -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Werror -Wno-deprecated-declarations -Wno-error=missing-field-initializers -Wno-error=deprecated-declarations -Wno-error=unused-function -I/opt/homebrew/opt/libiconv/include -I/opt/homebrew/Cellar/pixman/0.46.4/include/pixman-1
+Linking: clang -arch x86_64 -arch arm64 -L/opt/homebrew/lib -flto -o Vim /opt/homebrew/Cellar/pixman/0.46.4/lib/libpixman-1.a -lm -lncurses /opt/homebrew/lib/libsodium.a /opt/homebrew/opt/libiconv/lib/libiconv.a /opt/homebrew/lib/libintl.a -framework AppKit 
