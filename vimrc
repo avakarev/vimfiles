@@ -220,8 +220,6 @@ cnoremap jj <C-c>
 nnoremap Y y$
 
 " Toggle variable and report the change:
-"  paste
-nnoremap <leader>tp :set invpaste paste?<CR>
 "  wrap
 nnoremap <leader>tw :set invwrap wrap?<CR>
 "  list
@@ -307,7 +305,6 @@ set switchbuf+=usetab,newtab " quickfix window results will be opened in separat
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 set number      " Enable line numbers
-set mousehide   " Hide mouse pointer when characters are typed
 set showmatch   " Show matching parentheses
 set matchtime=3 " Duration to show matching brace (1/10 sec)
 
@@ -590,9 +587,6 @@ augroup CustomFiletypes
     autocmd BufNewFile,BufRead *.yaml.gotmpl setfiletype yaml
     autocmd BufNewFile,BufRead *.html.gotmpl setfiletype gohtmltmpl
 
-    " Override: Vim detects these as json, which flags their comments as errors
-    autocmd BufNewFile,BufRead *.sublime-settings setlocal filetype=javascript
-
     " By filetype, not *.txt, so help files, CMakeLists.txt etc. keep their settings
     autocmd FileType text setlocal spell foldcolumn=0 tabstop=2 softtabstop=2 shiftwidth=2
     autocmd FileType markdown setlocal spell foldcolumn=0
@@ -671,10 +665,10 @@ function! s:FileSize()
 endfunction
 
 " Date/time helpers
-command! -nargs=0 AppendNow  :execute "normal a".strftime("%c")
-command! -nargs=0 AppendDate :execute "normal a".strftime("%Y-%m-%d")
-command! -nargs=0 AppendTime :execute "normal a".strftime("%H:%M")
-command! -nargs=0 AppendDateTime :execute "normal a".strftime("%Y-%m-%d %H:%M")
+command! AppendNow  :execute "normal a".strftime("%c")
+command! AppendDate :execute "normal a".strftime("%Y-%m-%d")
+command! AppendTime :execute "normal a".strftime("%H:%M")
+command! AppendDateTime :execute "normal a".strftime("%Y-%m-%d %H:%M")
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -695,12 +689,6 @@ set diffopt+=vertical
 nnoremap <leader>m :MRU<CR>
 let MRU_File = $HOME.'/.vim/local/mru_recent_files'
 let MRU_Max_Entries = 20
-
-
-"                   [ vim-commentary ]
-
-" gcc to toggle comment on a line, gc in visual mode or with motion
-" No additional configuration needed — works out of the box
 
 
 "                      [ NERDTree ]
