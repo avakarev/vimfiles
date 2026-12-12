@@ -331,7 +331,7 @@ set report=0       " Show a report when something was changed. 0 means 'all'
 
 set foldmethod=syntax " The kind of folding used for the current window
 set foldlevelstart=99 " Useful to always start editing with no folds closed
-set nofoldenable      " All folds will be closed by default (really not, see foldlevelstart above)
+set nofoldenable      " Start with folding off, <leader>tf turns it on
 
 " Spelling: English always (ships with Vim), plus German and Ukrainian once
 " `make spell` has built them. Without the file Vim would prompt to
