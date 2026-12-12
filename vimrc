@@ -149,7 +149,10 @@ autocmd vimrc BufReadPost * call RestoreCurPrevPos()
 
 set nomodeline  " Disable setting vim mode from documents
 
-set fileencodings=utf-8,cp1251,koi8-r,cp866
+" Encodings to try when reading a file, in order. ucs-bom must come first to
+" detect UTF-16/32 by BOM. cp1251 is the legacy Windows encoding for Ukrainian;
+" as an 8-bit encoding it never fails, so it must be the last entry
+set fileencodings=ucs-bom,utf-8,cp1251
 
 set autoread " Re-read file if it was changed outside of Vim. Use :e to reload current file.
 
