@@ -642,8 +642,9 @@ nnoremap <leader>sv :source $MYVIMRC<CR>
 cnoreabbrev <expr> cwd (getcmdtype() ==# ':' && getcmdline() ==# 'cwd') ? 'lcd %:p:h' : 'cwd'
 cnoreabbrev <expr> cd. (getcmdtype() ==# ':' && getcmdline() ==# 'cd.') ? 'lcd %:p:h' : 'cd.'
 
-" Pull word under cursor into the replace formula
-nnoremap <leader>rr :%s/<C-r>=expand("<cword>")<CR>/?/c
+" Pull word under cursor into the replace formula, as a whole word so that
+" e.g. 'foo' doesn't also match 'food'
+nnoremap <leader>rr :%s/\<<C-r>=expand("<cword>")<CR>\>/?/c
 
 " Strip all trailing whitespace in the current file
 nnoremap <leader>sw :%s/\s\+$//<CR>:let @/=''<CR>
