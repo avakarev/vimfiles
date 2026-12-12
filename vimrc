@@ -87,7 +87,9 @@ filetype plugin indent on
 set background=dark " Text background should be dark
 syntax on " Enable syntax highlighting
 
-if has("termguicolors")
+" 24-bit colors only when the terminal says it supports them via $COLORTERM.
+" Otherwise colors break in terminals (and tmux setups) without truecolor
+if has("termguicolors") && $COLORTERM =~# 'truecolor\|24bit'
     set termguicolors
 endif
 
