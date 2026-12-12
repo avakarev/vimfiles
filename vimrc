@@ -713,6 +713,8 @@ let NERDTreeMinimalUI  = 1  " Disables the 'Bookmarks' label and 'Press ? for he
 let NERDTreeIgnore     = ['\.hg','\.svn','\.DS_Store','\.pyc','\.class']
 let NERDTreeShowHidden = 1  " Show hidden files in NERDTree by default
 let NERDTreeChDirMode  = 1  " Change vim's current working directory
+" Mouse clicks only reach Vim in the GUI: 'mouse' stays empty in the terminal
+" on purpose, so the terminal's own text selection and copy keep working
 let NERDTreeMouseMode  = 2  " Single click will open directory nodes, and double click will - file nodes
 let NERDTreeBookmarksFile = $HOME . '/.vim/local/NERDTreeBookmarks' " This is where bookmarks are saved
 
