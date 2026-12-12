@@ -49,7 +49,7 @@ endif
 set colorcolumn=80
 highlight ColorColumn guibg=#262626
 
-set mousefocus " Mouse can control splits
+set mousefocus " Focus follows mouse: the window under the pointer becomes current
 
 if has('gui_macvim')
     nmap <D-CR> :set fullscreen!<Bar> set fullscreen?<CR>
