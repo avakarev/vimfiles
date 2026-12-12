@@ -357,7 +357,7 @@ nnoremap <Tab> <C-W>w
 vnoremap <Tab> <C-W>w
 
 " Resize splits when the window is resized
-autocmd vimrc VimResized * execute "normal! \<c-w>="
+autocmd vimrc VimResized * wincmd =
 
 " Resize windows
 noremap <C-Left> <C-W><<C-W><
