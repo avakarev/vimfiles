@@ -96,9 +96,9 @@ endif
 if has("gui_running") || &t_Co >= 256
     packadd xoria256.vim
     colorscheme xoria256+
-else
-    colorscheme default
 endif
+" With fewer colors keep Vim's built-in highlighting. Not 'colorscheme
+" default': it runs 'set bg&', which undoes background=dark above
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
