@@ -13,5 +13,9 @@ highlight StatusLine   ctermfg=234  guifg=#1c1c1c ctermbg=239 guibg=#4e4e4e cter
 highlight StatusLineNC ctermfg=237 guifg=#3a3a3a ctermbg=235 guibg=#3a3a3a cterm=none gui=none
 " status of current line number
 highlight CursorLineNr term=none cterm=none gui=none
+" invisible characters 'eol', 'extends' and 'precedes' (see 'listchars') in
+" the same green xoria256 uses for SpecialKey ('nbsp', 'tab', 'trail'),
+" instead of its grey
+highlight NonText ctermfg=77 guifg=#5fdf5f
 
 let WATCHDOG_COLORS_LOADED = 1
