@@ -17,5 +17,8 @@ highlight CursorLineNr term=none cterm=none gui=none
 " the same green xoria256 uses for SpecialKey ('nbsp', 'tab', 'trail'),
 " instead of its grey
 highlight NonText ctermfg=77 guifg=#5fdf5f
+" 'colorcolumn' (set in gvimrc): in the GUI use the same grey as the
+" terminal's ctermbg=235 (#262626) instead of xoria256's #2c2d27
+highlight ColorColumn guibg=#262626
 
 let WATCHDOG_COLORS_LOADED = 1

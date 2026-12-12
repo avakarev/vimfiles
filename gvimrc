@@ -47,7 +47,6 @@ elseif has("gui_macvim")
 endif
 
 set colorcolumn=80
-highlight ColorColumn guibg=#262626
 
 set mousefocus " Focus follows mouse: the window under the pointer becomes current
 
