@@ -645,8 +645,9 @@ cnoreabbrev <expr> cd. (getcmdtype() ==# ':' && getcmdline() ==# 'cd.') ? 'lcd %
 " e.g. 'foo' doesn't also match 'food'
 nnoremap <leader>rr :%s/\<<C-r>=expand("<cword>")<CR>\>/?/c
 
-" Strip all trailing whitespace in the current file
-nnoremap <leader>sw :%s/\s\+$//<CR>:let @/=''<CR>
+" Strip all trailing whitespace in the current file. 'e' skips E486 when there
+" is none, keeppatterns leaves the last search pattern and history alone
+nnoremap <leader>sw :keeppatterns %s/\s\+$//e<CR>
 
 " Retab the document (convert tabs to spaces)
 nnoremap <leader>rt :retab!<CR>
