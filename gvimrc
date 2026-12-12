@@ -1,5 +1,3 @@
-colorscheme xoria256+
-
 set lines=30 columns=120 " Size of MacVim window
 set linespace=0          " Number of pixel lines inserted between characters
 
@@ -9,7 +7,7 @@ set guioptions-=r " Do not display right-hand scrollbar
 set guioptions-=L " Do not display left-hand scrollbar
 set guioptions-=b " Do not display bottom (horizontal) scrollbar
 
-set guicursor=a:blinkon0 " Switch off blinking for all modes
+set guicursor+=a:blinkon0 " Switch off blinking for all modes, keep per-mode shapes
 
 " to get font catalog, run `:set guifont=*`
 if has('gui_running')
