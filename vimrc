@@ -370,10 +370,9 @@ noremap <C-Down> <C-W>-<C-W>-
 set list listchars=tab:»·,trail:·
 " set listchars+=eol:¬,extends:>,precedes:<,nbsp:_
 
-" Highlight trailing whitespace, tabs and other invisible characters
-" The 'SpecialKey' highlighting will be used for 'nbsp', 'tab' and 'trail'.
-highlight SpecialKey ctermfg=77 guifg=#5fdf5f
-" And 'NonText' for 'eol', 'extends' and 'precedes'
+" Highlight invisible characters. 'nbsp', 'tab' and 'trail' use SpecialKey,
+" which xoria256 already colors green. Give 'NonText' ('eol', 'extends' and
+" 'precedes') the same green instead of xoria256's grey
 highlight NonText ctermfg=77 guifg=#5fdf5f
 
 
