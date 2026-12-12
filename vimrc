@@ -122,8 +122,8 @@ xnoremap <expr> k v:count ? 'k' : 'gk'
 " Highlight current line
 if (&t_Co >= 256) || has("gui_running") || ($TERM_PROGRAM == "iTerm.app") || ($COLORTERM == "gnome-terminal")
     set cursorline
-    autocmd vimrc WinLeave * set nocursorline
-    autocmd vimrc WinEnter * set cursorline
+    autocmd vimrc WinLeave * setlocal nocursorline
+    autocmd vimrc WinEnter * setlocal cursorline
 endif
 
 " Make cursor shape as line in insert mode and as block in other cases
