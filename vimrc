@@ -585,7 +585,10 @@ augroup CustomFiletypes
     autocmd BufNewFile,BufRead *vimpagerrc* setfiletype vim
     autocmd BufNewFile,BufRead *bash_profile* setfiletype sh
     autocmd BufNewFile,BufRead *bash/* setfiletype sh
-    autocmd BufNewFile,BufRead .env.{local,development,test,example} setfiletype sh
+    " dotenv files are 'export KEY=value' lines, so use sh everywhere. Not
+    " setfiletype: Vim 9.2+ detects them as 'env', which doesn't highlight
+    " export, and 9.1 detects only .env (as sh)
+    autocmd BufNewFile,BufRead .env,.env.* set filetype=sh
     autocmd BufNewFile,BufRead *zsh/* setfiletype zsh
     autocmd BufNewFile,BufRead *.tt2 setfiletype tt2
     autocmd BufNewFile,BufRead */nginx/* setfiletype nginx
