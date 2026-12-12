@@ -1,5 +1,6 @@
-set nocompatible     " Make Vim behave in a more useful way
-scriptencoding utf-8 " Specify the character encoding used in the script
+set nocompatible          " Needed for 'vim -u vimrc -es', which doesn't reset it
+set encoding=utf-8 nobomb " Must precede scriptencoding. BOM often causes trouble
+scriptencoding utf-8      " Specify the character encoding used in the script
 
 " Group for this file's autocommands. Cleared here so re-sourcing the vimrc
 " doesn't add duplicates; use 'autocmd vimrc ...' below.
@@ -148,7 +149,6 @@ autocmd vimrc BufReadPost * call RestoreCurPrevPos()
 
 set nomodeline  " Disable setting vim mode from documents
 
-set encoding=utf-8 nobomb " BOM often causes trouble
 set fileencodings=utf-8,cp1251,koi8-r,cp866
 
 set autoread " Re-read file if it was changed outside of Vim. Use :e to reload current file.
@@ -339,10 +339,6 @@ nnoremap <leader>ss z=
 nnoremap <leader>sn ]s
 nnoremap <leader>sp [s
 
-if &diff
-   set nospell " If we're running in vimdiff, then disable spelling
-endif
-
 set splitbelow splitright " New window goes below (:sp) and right (:vs)
 
 " Fast window switching
@@ -455,8 +451,6 @@ set copyindent " Copy the previous indentation on autoindenting
 "                       Tabline                            "
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-set showtabline=1 " Show tab bar only if there are more than 1 tab
-
 " Ctrl+l moves to the next tab
 map  <C-l> :tabnext<CR>
 " Ctrl+h moves to the previous tab
@@ -464,43 +458,40 @@ map  <C-h> :tabprevious<CR>
 " Ctrl+n creates a new tab
 map  <C-n> :tabnew<CR>
 
-if has('windows')
+function! MyTabLabel(n)
+    let buflist = tabpagebuflist(a:n)
+    let winnr = tabpagewinnr(a:n)
+    let buflen = tabpagewinnr(a:n, '$')
+    let bufname = fnamemodify(bufname(buflist[winnr - 1]), ':t')
 
-    function! MyTabLabel(n)
-        let buflist = tabpagebuflist(a:n)
-        let winnr = tabpagewinnr(a:n)
-        let buflen = tabpagewinnr(a:n, '$')
-        let bufname = fnamemodify(bufname(buflist[winnr - 1]), ':t')
+    let label = '#' . a:n . ' '
+    let label .= bufname == '' ? 'Empty' : bufname
+    let label .= '(' . buflen . ')'
 
-        let label = '#' . a:n . ' '
-        let label .= bufname == '' ? 'Empty' : bufname
-        let label .= '(' . buflen . ')'
+    return label
+endfunction
 
-        return label
-    endfunction
+function! MyTabLine()
+    let s = ''
+    let is_curr = 0
 
-    function! MyTabLine()
-        let s = ''
-        let is_curr = 0
+    for i in range(tabpagenr('$'))
+        let is_curr = (i + 1 == tabpagenr()) ? 1 : 0
+        let s .= is_curr ? '%#TabLineSel#' : '%#TabLine#'
+        let s .= '%' . (i + 1) . 'T'
+        let s .= is_curr ? ' ~>' : ''
+        let s .= ' %{MyTabLabel(' . (i + 1) . ')} '
+    endfor
 
-        for i in range(tabpagenr('$'))
-            let is_curr = (i + 1 == tabpagenr()) ? 1 : 0
-            let s .= is_curr ? '%#TabLineSel#' : '%#TabLine#'
-            let s .= '%' . (i + 1) . 'T'
-            let s .= is_curr ? ' ~>' : ''
-            let s .= ' %{MyTabLabel(' . (i + 1) . ')} '
-        endfor
+    let s .= '%#TabLineFill#%T'
+    if tabpagenr('$') > 1
+        let s .= '%=%#TabLine#%999Xx'
+    endif
 
-        let s .= '%#TabLineFill#%T'
-        if tabpagenr('$') > 1
-            let s .= '%=%#TabLine#%999Xx'
-        endif
+    return s
+endfunction
 
-        return s
-    endfunction
-
-    set tabline=%!MyTabLine()
-endif
+set tabline=%!MyTabLine()
 
 " Map <leader>+num for switching to tab by number
 noremap <leader>1 1gt
@@ -604,7 +595,7 @@ augroup CustomFiletypes
     autocmd FileType go setlocal nolist
 
     " Various pretyped templates when new file is created with Vim
-    autocmd! BufNewFile * call LoadTemplate()
+    autocmd BufNewFile * call LoadTemplate()
 
 augroup END
 
