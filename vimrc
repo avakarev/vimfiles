@@ -268,17 +268,17 @@ nnoremap <leader>ts :set spell! <Bar> set spell?<CR>
 nnoremap <leader>tr :set relativenumber!<Bar> set relativenumber?<CR>
 "  highlighting of overlength
 nnoremap <leader>to :call ToggleOverLengthHi()<CR>
-function! ToggleOverLengthHi()
-    if exists("b:overlengthhi") && b:overlengthhi
-        " highlight clear OverLength
-        match none
-        let b:overlengthhi = 0
+function! ToggleOverLengthHi() abort
+    " Matches belong to the window, so the state is kept per window too.
+    " matchadd() leaves :match free for other uses
+    if exists('w:overlength_match')
+        silent! call matchdelete(w:overlength_match)
+        unlet w:overlength_match
         echo "overlength highlight off"
     else
-        " Highlight string parts that goes over the 80 column limit
+        " Highlight string parts that go over the 80 column limit
         highlight OverLength ctermbg=darkgrey ctermfg=lightgrey guibg=#FFD9D9
-        match OverLength /\%81v.\+/
-        let b:overlengthhi = 1
+        let w:overlength_match = matchadd('OverLength', '\%81v.\+')
         echo "overlength highlight on"
     endif
 endfunction
