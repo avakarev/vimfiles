@@ -4,6 +4,16 @@ noop:
 VIM ?= vim
 MINPAC_DIR = ./vim/pack/minpac/opt/minpac
 
+SPELL_DIR = ./vim/spell
+# Hunspell sources from LibreOffice, pinned to a commit for reproducible
+# builds. Bump the ref (or set it to master) to pick up dictionary updates.
+SPELL_REF = 79195b017e6d70151337856c59e7d13d311d6630
+SPELL_URL = https://raw.githubusercontent.com/LibreOffice/dictionaries/$(SPELL_REF)
+# <vim lang>:<path in the repo without .aff/.dic>. English ships with Vim.
+SPELL_DICTS = \
+	de:de/de_DE_frami \
+	uk:uk_UA/uk_UA
+
 LINKS = \
 	vim \
 	vimrc \
@@ -52,3 +62,28 @@ init:
 		echo "==> Warning:$$missing not linked to $(CURDIR). Run 'make link'."; \
 	fi
 .PHONY: init
+
+# Build UTF-8 spell files for $(SPELL_DICTS) into ./vim/spell, replacing
+# existing ones. Downloads the Hunspell .aff/.dic from GitHub and compiles
+# them with :mkspell in a temp dir, so a failure never leaves a broken .spl
+# behind. vimrc enables de and uk only if their files exist.
+spell:
+	@mkdir -p $(SPELL_DIR)
+	@tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT; \
+	for d in $(SPELL_DICTS); do \
+		lang=$${d%%:*}; src=$${d#*:}; name=$${src##*/}; \
+		echo "==> Downloading $$src.{aff,dic}"; \
+		for ext in aff dic; do \
+			curl --fail --location --silent --show-error \
+				--output "$$tmp/$$name.$$ext" "$(SPELL_URL)/$$src.$$ext" \
+				|| { echo "==> Failed to download $$src.$$ext"; exit 1; }; \
+		done; \
+		echo "==> Building $$lang.utf-8.spl"; \
+		$(VIM) -N -u NONE -i NONE -es -c 'set encoding=utf-8' \
+			-c "silent mkspell! $$tmp/$$lang $$tmp/$$name" -c 'qa!' </dev/null; \
+		[ -s "$$tmp/$$lang.utf-8.spl" ] \
+			|| { echo "==> Failed to build $$lang.utf-8.spl"; exit 1; }; \
+		mv "$$tmp/$$lang.utf-8.spl" "$(SPELL_DIR)/"; \
+	done
+	@echo "==> Done. Restart Vim to load the new spell files"
+.PHONY: spell

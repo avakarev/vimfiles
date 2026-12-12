@@ -104,6 +104,7 @@ These may work but are not guaranteed:
 Not version-gated, but some features need these on `PATH`:
 
 - `git`: minpac, fugitive
+- `curl`: `make spell` (downloads dictionaries from GitHub)
 - `rg`: `grepprg` and `<leader>ff`
 - `sudo`: `:W`
 - `python3`: `FormatText.json` menu

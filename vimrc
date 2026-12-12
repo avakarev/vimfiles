@@ -330,12 +330,16 @@ set foldmethod=syntax " The kind of folding used for the current window
 set foldlevelstart=99 " Useful to always start editing with no folds closed
 set nofoldenable      " All folds will be closed by default (really not, see foldlevelstart above)
 
-" Spelling
-if filereadable(expand("~/.vim/spell/ru.utf-8.spl"))
-    set spelllang=en,ru
-else
-    set spelllang=en
-endif
+" Spelling: English always (ships with Vim), plus German and Ukrainian once
+" `make spell` has built them. Without the file Vim would prompt to
+" download it every time spell checking is turned on
+set spelllang=en
+for s:lang in ['de', 'uk']
+    if filereadable(expand('~/.vim/spell/' . s:lang . '.utf-8.spl'))
+        execute 'set spelllang+=' . s:lang
+    endif
+endfor
+unlet s:lang
 
 set spellsuggest=best,10
 nnoremap <leader>ss z=

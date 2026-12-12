@@ -17,5 +17,11 @@ Make symlinks to home directory:
 
     make link
 
+Build German and Ukrainian spell files into `./vim/spell` from the
+LibreOffice dictionaries on GitHub (English ships with Vim). Spell checking
+uses them only once they're there:
+
+    make spell
+
 Supported Vim versions and builds are described in
 [docs/vim-compatibility.md](docs/vim-compatibility.md).
