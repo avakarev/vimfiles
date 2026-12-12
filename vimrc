@@ -133,13 +133,19 @@ if !has("gui_running")
     let &t_EI = "\e[2 q"  " block cursor otherwise
 endif
 
-function! RestoreCurPrevPos()
-    if line("'\"") > 1 && line("'\"") <= line("$")
-        execute "normal! g`\"" |
+" Jump to the last known cursor position (line and column), same checks as
+" Vim's defaults.vim. Skipped for commit messages and rebase todo lists,
+" which are new content under a reused file name, for xxd and tutor, and in
+" diff mode, where the windows should stay aligned
+function! RestoreCurPrevPos() abort
+    let line = line("'\"")
+    if line >= 1 && line <= line("$") && &filetype !~# 'commit'
+                \ && index(['xxd', 'gitrebase', 'tutor'], &filetype) == -1
+                \ && !&diff
+        execute "normal! g`\""
     endif
 endfunction
 
-" When editing a file, always jump to the last known cursor position.
 autocmd vimrc BufReadPost * call RestoreCurPrevPos()
 
 
