@@ -63,21 +63,9 @@ if has('gui_macvim') || has('gui_vimr')
     imap <D-CR> <ESC>:set fullscreen!<Bar> set fullscreen?<CR>
 endif
 
-" GUI Tab settings
-function! GuiTabLabel()
-    let num = v:lnum
-    let buflist = tabpagebuflist(num)
-    let winnr = tabpagewinnr(num)
-    let buflen = tabpagewinnr(num, '$')
-    let bufname = fnamemodify(bufname(buflist[winnr - 1]), ':t')
-
-    let label = '#' . num . ' '
-    let label .= bufname == '' ? 'Empty' : bufname
-    let label .= ' (' . buflen . ')'
-
-    return label
-endfunction
-set guitablabel=%{GuiTabLabel()}
+" GUI tab labels, same as the terminal tabline. MyTabLabel() is in vimrc;
+" v:lnum is the number of the tab being labeled
+set guitablabel=%{MyTabLabel(v:lnum)}
 
 " Addionaly to <leader>+num from vimrc, map Cmd+num for switching to tab by number
 noremap <D-1> 1gt
