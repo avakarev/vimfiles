@@ -199,8 +199,8 @@ nnoremap <silent> <leader>ff :silent grep! -w -F -- <C-r>=shellescape(expand('<c
 " Indent/unindent lines
 nnoremap <silent> > >>
 nnoremap <silent> < <<
-vnoremap > >gv
-vnoremap < <gv
+xnoremap > >gv
+xnoremap < <gv
 
 " Go to beginning/end of the line
 nnoremap <leader>h ^
@@ -208,7 +208,7 @@ nnoremap <leader>l $
 
 " Don't use Ex mode, use Q for formatting
 nnoremap Q gqap
-vnoremap Q gq
+xnoremap Q gq
 
 " Easier navigation in insert mode
 noremap! <C-a> <Home>
@@ -353,9 +353,9 @@ nnoremap <leader>sp [s
 set splitbelow splitright " New window goes below (:sp) and right (:vs)
 
 " Fast window switching
-map <leader>w <C-W>w
+nnoremap <leader>w <C-W>w
 nnoremap <Tab> <C-W>w
-vnoremap <Tab> <C-W>w
+xnoremap <Tab> <C-W>w
 
 " Resize splits when the window is resized
 autocmd vimrc VimResized * wincmd =
@@ -462,11 +462,11 @@ set copyindent " Copy the previous indentation on autoindenting
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 " Ctrl+l moves to the next tab
-map  <C-l> :tabnext<CR>
+nnoremap <C-l> :tabnext<CR>
 " Ctrl+h moves to the previous tab
-map  <C-h> :tabprevious<CR>
+nnoremap <C-h> :tabprevious<CR>
 " Ctrl+n creates a new tab
-map  <C-n> :tabnew<CR>
+nnoremap <C-n> :tabnew<CR>
 
 function! MyTabLabel(n)
     let buflist = tabpagebuflist(a:n)
@@ -712,9 +712,9 @@ let NERDTreeMouseMode  = 2  " Single click will open directory nodes, and double
 let NERDTreeBookmarksFile = $HOME . '/.vim/local/NERDTreeBookmarks' " This is where bookmarks are saved
 
 " Toggle NERDTree side pane
-map <C-e> :NERDTreeToggle<CR>
+nnoremap <C-e> :NERDTreeToggle<CR>
 " Find current file in NERDTree
-map <C-x> :NERDTreeFind<CR>
+nnoremap <C-x> :NERDTreeFind<CR>
 
 " Close the tab if NERDTree is the only window remaining in it.
 " In the last tab this also exits Vim. Vim 9 doesn't allow :quit inside
@@ -731,7 +731,7 @@ let g:SuperTabLongestHighlight = 1
 
 "                     [ Tasklist ]
 
-map <leader>tt <Plug>TaskList
+nmap <leader>tt <Plug>TaskList
 
 
 "                     [ YankRing ]
