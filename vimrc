@@ -453,10 +453,11 @@ set wildignore+=*.swp,*.bak,*.pyc,*.class      " Other
 
 set expandtab     " Turn tabs to spaces
 set tabstop=4     " Number of spaces that a <Tab> in the file counts for
-set softtabstop=4 " Number of spaces while editing
 set shiftwidth=4  " Number of spaces to use for each step of (auto)indent
+" <Tab>/<BS> while editing move by 'shiftwidth', so the two can't drift apart
+" and 'smarttab' isn't needed. Set 'shiftwidth' alone to change both
+set softtabstop=-1
 set shiftround    " Use multiple of shiftwidth when indenting with '<' and '>'
-set smarttab      " Be smart about deleting tab space, etc
 
 set autoindent " Indent new line to the level of the previous one
 set copyindent " Copy the previous indentation on autoindenting
@@ -602,10 +603,10 @@ augroup CustomFiletypes
     autocmd BufNewFile,BufRead *.html.gotmpl setfiletype gohtmltmpl
 
     " By filetype, not *.txt, so help files, CMakeLists.txt etc. keep their settings
-    autocmd FileType text setlocal spell foldcolumn=0 tabstop=2 softtabstop=2 shiftwidth=2
+    autocmd FileType text setlocal spell foldcolumn=0 tabstop=2 shiftwidth=2
     autocmd FileType markdown setlocal spell foldcolumn=0
-    autocmd FileType scss,css,jade,html,html.handlebars,javascript,json,typescript,vue setlocal tabstop=2 softtabstop=2 shiftwidth=2
-    autocmd FileType ruby,eruby,yaml,smarty,sshconfig setlocal tabstop=2 softtabstop=2 shiftwidth=2
+    autocmd FileType scss,css,jade,html,html.handlebars,javascript,json,typescript,vue setlocal tabstop=2 shiftwidth=2
+    autocmd FileType ruby,eruby,yaml,smarty,sshconfig setlocal tabstop=2 shiftwidth=2
     autocmd FileType sh,conf call DetectLangByShebang()
     autocmd FileType go setlocal nolist
 
