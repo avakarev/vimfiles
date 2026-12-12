@@ -749,7 +749,10 @@ let g:ale_lint_on_text_changed = 'never'
 
 nnoremap <leader>ta :ALEToggle<CR>
 
+" Go: ALE's defaults minus gopls. vim-go already runs gopls, and ALE would
+" start a second instance. govet and golangci-lint still report type errors
 let g:ale_linters = {
+    \'go': ['gofmt', 'golangci-lint', 'govet'],
     \'json': ['jsonlint'],
     \'javascript': ['eslint'],
     \'typescript': ['eslint'],
