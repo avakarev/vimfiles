@@ -365,6 +365,10 @@ xnoremap <Tab> <C-W>w
 " Resize splits when the window is resized
 autocmd vimrc VimResized * wincmd =
 
+" Move to the next/previous split with Right/Left arrows (normal mode only)
+nnoremap <Right> <C-W>w
+nnoremap <Left>  <C-W>W
+
 " Resize windows
 noremap <C-Left> <C-W><<C-W><
 noremap <C-Right> <C-W>><C-W>>
